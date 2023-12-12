@@ -2,7 +2,17 @@
 
 {% block body %}
 <div class="content">
-    <button type="button" class="btn btn-success" >Make a joke</button>
-    <input type="text" class="form-control" placeholder="{{ joke }}" aria-label="Disabled input example" disabled>
+    <button type="button" class="btn btn-success" onclick="generateJoke()">Make a random joke</button>
+    <input type="text" class="form-control" id="jokeInput" placeholder="{{ joke }}" aria-label="Disabled input example" disabled>
 </div>
+<script>
+    function generateJoke() {
+        fetch('/joke')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('jokeInput').value = data.joke;
+            })
+            .catch(error => console.error(error));
+    }
+</script>
 {% endblock %}

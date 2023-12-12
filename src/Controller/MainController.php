@@ -6,13 +6,13 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
-#[Route('/')]
+#[Route(path: '/')]
 final class MainController extends AbstractController
 {
-    public function __invoke()
+    public function __invoke(): Response
     {
         return $this->render('main.html.twig', [
-            'joke' => 'My Title'
+            'joke' => 'My Joke text'
         ]);
     }
 }
