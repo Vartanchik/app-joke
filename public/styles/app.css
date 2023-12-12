@@ -1,0 +1,30 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    font-family: 'Arial', sans-serif;
+    background-color: #e8f5e9; /* Світлий відтінок зеленого */
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px; /* Додаємо відступи з боків */
+}
+
+.content {
+    align-content: center;
+    text-align: center;
+    width: 100%;
+    max-width: 600px; /* Максимальна ширина контенту */
+}
+
+.btn-success {
+    margin-bottom: 30px;
+}
+
