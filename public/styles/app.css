@@ -11,19 +11,30 @@ html, body {
 }
 
 body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 40px;
+    padding: 20px;
 }
 
 .content {
-    align-content: center;
-    text-align: center;
-    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     max-width: 600px;
+    margin: auto;
+    padding: 20px;
 }
 
 .btn-success {
-    margin-bottom: 30px;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+#jokeInput {
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .content {
+        padding: 40px;
+    }
 }
