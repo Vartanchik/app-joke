@@ -3,7 +3,7 @@
 {% block body %}
 <div class="content">
     <button type="button" class="btn btn-success" onclick="generateJoke()">Make a random joke</button>
-    <input type="text" class="form-control" id="jokeInput" placeholder="{{ joke }}" aria-label="Disabled input example" disabled>
+    <textarea class="form-control text-center" id="jokeInput" rows="5">{{ joke }}</textarea>
 </div>
 <script>
     function generateJoke() {

@@ -12,7 +12,7 @@ final class MainController extends AbstractController
     public function __invoke(): Response
     {
         return $this->render('main.html.twig', [
-            'joke' => 'My Joke text'
+            'joke' => 'Here will be a joke =)'
         ]);
     }
 }

@@ -7,24 +7,23 @@
 html, body {
     height: 100%;
     font-family: 'Arial', sans-serif;
-    background-color: #e8f5e9; /* Світлий відтінок зеленого */
+    background-color: #e8f5e9;
 }
 
 body {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 40px; /* Додаємо відступи з боків */
+    padding: 40px;
 }
 
 .content {
     align-content: center;
     text-align: center;
     width: 100%;
-    max-width: 600px; /* Максимальна ширина контенту */
+    max-width: 600px;
 }
 
 .btn-success {
     margin-bottom: 30px;
 }
-
