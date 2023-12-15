@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<div class="content">
+    <button type="button" class="btn btn-success" onclick="generateJoke()">Make a random joke</button>
+    <textarea class="form-control text-center" id="jokeInput" rows="5">{{ joke }}</textarea>
+</div>
+<script>
+    function generateJoke() {
+        fetch('/joke')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('jokeInput').value = data.joke;
+            })
+            .catch(error => console.error(error));
+    }
+</script>
+{% endblock %}
