@@ -16,6 +16,13 @@ framework:
     php_errors:
         log: true
 
+    http_client:
+        scoped_clients:
+            ninjasApiClient:
+                base_uri: https://api.api-ninjas.com/v1/
+                headers:
+                    X-Api-Key: '%env(NINJA_API_KEY)%'
+
 when@test:
     framework:
         test: true
