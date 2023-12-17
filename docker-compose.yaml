@@ -1,5 +1,19 @@
 version: "3.8"
 services:
+  joke:
+    container_name: 'joke-app'
+    build:
+      dockerfile: .infrastructure/docker/php-fpm/Dockerfile
+      args:
+        - NINJA_API_KEY
+    restart: 'no'
+    command: bash -c "
+      set -ex
+      && composer install
+      && bin/console assets:install"
+    volumes:
+      - .:/app/joke
+
   nginx:
     image: nginx:latest
     working_dir: /app
@@ -10,29 +24,3 @@ services:
       - .:/app
     ports:
       - 80:80
-
-  common-image:
-    container_name: 'joke-app'
-    build:
-      dockerfile: .infrastructure/docker/php-fpm/Dockerfile
-      args:
-        - NINJA_API_KEY
-    restart: 'no'
-    command: bash -c "exit 0"
-
-  joke:
-    image: joke-app
-    working_dir: /app/joke
-    volumes:
-      - .:/app/joke
-
-  composer-joke:
-    image: joke-app
-    working_dir: /app/joke
-    restart: 'no'
-    command: bash -c "
-      set -ex
-      && composer install
-      && bin/console assets:install"
-    volumes:
-      - .:/app/joke

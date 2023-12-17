@@ -12,12 +12,9 @@ RUN apt-get update \
 # Install composer
 RUN curl --silent https://getcomposer.org/composer-stable.phar -o /usr/bin/composer && chmod a+x /usr/bin/composer
 
-COPY ../../.. .
-COPY ../../../composer.json composer.lock ./
+COPY . .
+COPY composer.json composer.lock ./
 RUN /usr/bin/composer install --no-scripts --no-autoloader --no-interaction
-
-RUN /usr/bin/composer install --optimize-autoloader --no-interaction
-RUN /usr/bin/composer ci-cache-warmup
 
 FROM base AS prod
 WORKDIR /app
