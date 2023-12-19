@@ -1,7 +1,7 @@
 version: "3.8"
 services:
-  joke:
-    container_name: 'joke-app'
+  php-fpm:
+    container_name: 'php-fpm'
     build:
       dockerfile: .infrastructure/docker/php-fpm/Dockerfile
       args:
@@ -12,15 +12,15 @@ services:
       && composer install
       && bin/console assets:install"
     volumes:
-      - .:/app/joke
+      - .:/app
 
   nginx:
     image: nginx:latest
     working_dir: /app
     depends_on:
-      - joke
+      - php-fpm
     volumes:
       - .infrastructure/docker/nginx:/etc/nginx/conf.d/
       - .:/app
     ports:
-      - 80:80
+      - 81:81

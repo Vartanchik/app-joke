@@ -16,7 +16,7 @@ COPY . .
 COPY composer.json composer.lock ./
 RUN /usr/bin/composer install --no-scripts --no-autoloader --no-interaction
 
-FROM base AS prod
-WORKDIR /app
-RUN usermod -u 1000 www-data
-COPY --from=base --chown=www-data:www-data /app .
+#FROM base AS prod
+#WORKDIR /app
+#RUN usermod -u 1000 www-data
+#COPY --from=base --chown=www-data:www-data /app .
